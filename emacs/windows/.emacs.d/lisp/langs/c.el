@@ -3,16 +3,52 @@
 (require 'cl-lib)
 (require 'subr-x)
 
+(defun my/c--cmake-p ()
+  "Non-nil if default-directory belongs to a CMake project."
+  (and (locate-dominating-file default-directory "CMakeLists.txt") t))
+
+(defun my/c--single-file-cmd (run)
+  "Compile the current file with gcc/clang; RUN also executes it.
+Returns nil if the buffer is not visiting a compilable file."
+  (let ((file (buffer-file-name)))
+    (when (and file (file-exists-p file))
+      (let* ((cxx (member (file-name-extension file)
+                          '("cpp" "cc" "cxx" "c++")))
+             (cc (or (and (not cxx) (executable-find "gcc"))
+                     (and (not cxx) (executable-find "clang"))
+                     (and cxx (executable-find "g++"))
+                     (and cxx (executable-find "clang++"))
+                     "gcc"))
+             (exe (concat (file-name-base file) ".exe"))
+             (cmd (format "%s -g -o %s %s"
+                          cc
+                          (shell-quote-argument exe)
+                          (shell-quote-argument (file-name-nondirectory file)))))
+        (concat cmd (and run (format " && %s"
+                                     (shell-quote-argument exe))))))))
+
 (defun my/c-build ()
-  "Build the C/C++ project in the current directory."
+  "Build the C/C++ project: CMake if present, else the current file."
   (interactive)
-  (compile "cmake --build build || cmake -S . -B build && cmake --build build"))
+  (cond
+   ((my/c--cmake-p)
+    (compile "cmake --build build || (cmake -S . -B build && cmake --build build)"))
+   (t
+    (let ((cmd (my/c--single-file-cmd nil)))
+      (if cmd (compile cmd)
+          (message "c-build: sem CMakeLists.txt nem arquivo C/C++ no buffer"))))))
 
 (defun my/c-run ()
-  "Run the most recently built C/C++ binary, if present."
+  "Run the current C/C++ code: CMake project if present, else single file."
   (interactive)
-  ;; No Windows o binário termina em .exe; tenta ./build/main e ./build/main.exe.
-  (compile "cmake --build build && (./build/main || ./build/main.exe || ./build/Debug/main.exe)"))
+  (cond
+   ((my/c--cmake-p)
+    (compile (concat "cmake --build build || (cmake -S . -B build && cmake --build build)"
+                     " && (build\\main.exe || build\\Debug\\main.exe)")))
+   (t
+    (let ((cmd (my/c--single-file-cmd t)))
+      (if cmd (compile cmd)
+          (message "c-run: sem CMakeLists.txt nem arquivo C/C++ no buffer"))))))
 
 (defun my/c-format-buffer ()
   "Format current buffer with clang-format."
