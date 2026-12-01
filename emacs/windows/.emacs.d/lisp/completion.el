@@ -17,7 +17,7 @@
 ;; -- Company mode (autocomplete popup, vendored) ---------------------
 (add-to-list 'load-path my/lisp-dir)
 (load (expand-file-name "company" my/lisp-dir) nil 'nomessage)
-(setopt company-idle-delay nil
+(setopt company-idle-delay 0.3
         company-minimum-prefix-length 2
         company-show-quick-access t
         company-tooltip-align-annotations t
