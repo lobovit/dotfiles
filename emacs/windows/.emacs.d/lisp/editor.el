@@ -15,9 +15,9 @@
       create-lockfiles nil)
 
 (global-auto-revert-mode 1)
-(setq auto-revert-use-notify t
-      auto-revert-interval 1
-      auto-revert-verbose nil)
+(setopt auto-revert-use-notify t
+         auto-revert-interval 1
+         auto-revert-verbose nil)
 
 (setq scroll-error-top-bottom t
       scroll-conservatively 101
