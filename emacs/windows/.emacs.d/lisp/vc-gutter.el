@@ -13,20 +13,25 @@
   (when (and (stringp buffer-file-name)
              (executable-find "git")
              (vc-backend buffer-file-name))
-    (let ((dir (file-name-directory buffer-file-name)))
+    (let ((dir (file-name-directory buffer-file-name))
+          (file buffer-file-name))
       (when (stringp dir)
         (with-temp-buffer
           (let ((default-directory dir))
             (call-process "git" nil t nil "diff" "--no-color" "-U0" "--"
-                          (file-relative-name buffer-file-name)))
+                          (file-relative-name file dir)))
           (goto-char (point-min))
           (let ((result nil))
             (while (re-search-forward
-                    "^@@ -\\([0-9]+\\),\\([0-9]+\\) \\+\\([0-9]+\\),\\([0-9]+\\)"
+                    "^@@ -\\([0-9]+\\)\\(?:,\\([0-9]+\\)\\)? \\+\\([0-9]+\\)\\(?:,\\([0-9]+\\)\\)?"
                     nil t)
-              (let* ((old-cnt (string-to-number (match-string 2)))
+              (let* ((old-cnt (if (match-string 2)
+                                  (string-to-number (match-string 2))
+                                1))
                      (new-start (string-to-number (match-string 3)))
-                     (new-cnt (string-to-number (match-string 4)))
+                     (new-cnt (if (match-string 4)
+                                  (string-to-number (match-string 4))
+                                1))
                      (type (cond ((= new-cnt old-cnt) 'vc-gutter-modified)
                                  ((= old-cnt 0) 'vc-gutter-added)
                                  ((= new-cnt 0) 'vc-gutter-removed)
