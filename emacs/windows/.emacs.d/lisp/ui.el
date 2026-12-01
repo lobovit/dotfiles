@@ -1,7 +1,7 @@
 ;;; ui.el --- Tema, fontes, mode-line, dired -*- lexical-binding: t; -*-
 
-(setq inhibit-startup-screen t
-      initial-scratch-message nil)
+(setopt inhibit-startup-screen t
+        initial-scratch-message nil)
 
 (tool-bar-mode -1)
 (scroll-bar-mode -1)
@@ -23,21 +23,21 @@
 ;; ── Tema: Doom One ─────────────────────────────────────────────────
 ;; https://emacsthemes.com/themes/doom-one (doomemacs/themes)
 (require 'doom-themes)
-(setq doom-themes-enable-bold t
-      doom-themes-enable-italic t)
+(setopt doom-themes-enable-bold t
+        doom-themes-enable-italic t)
 (load-theme 'doom-one t)
 
 
 ;; ── Dired (built-in, substitui dirvish) ────────────────────────────
 (require 'dired)
-(setq dired-listing-switches "-alh --group-directories-first"
-      dired-dwim-target t
-      dired-recursive-copies 'always
-      dired-recursive-deletes 'always
-      dired-kill-when-opening-new-dired-buffer t
-      dired-hide-details-hide-absolute-location t)
+(setopt dired-listing-switches "-alh --group-directories-first"
+        dired-dwim-target t
+        dired-recursive-copies 'always
+        dired-recursive-deletes 'always
+        dired-kill-when-opening-new-dired-buffer t
+        dired-hide-details-hide-absolute-location t)
 (add-hook 'dired-mode-hook #'dired-hide-details-mode)
-(setq delete-by-moving-to-trash t)
+(setopt delete-by-moving-to-trash t)
 
 ;; ── VC Gutter (codigo proprio) ─────────────────────────────────────
 (load (expand-file-name "vc-gutter" my/lisp-dir) nil 'nomessage)

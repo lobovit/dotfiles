@@ -9,19 +9,19 @@
 (savehist-mode 1)
 (add-hook 'text-mode-hook #'visual-line-mode)
 
-(setq ring-bell-function 'ignore)
-(setq make-backup-files nil
-      auto-save-default nil
-      create-lockfiles nil)
+(setopt ring-bell-function 'ignore)
+(setopt make-backup-files nil
+        auto-save-default nil
+        create-lockfiles nil)
 
 (global-auto-revert-mode 1)
 (setopt auto-revert-use-notify t
          auto-revert-interval 1
          auto-revert-verbose nil)
 
-(setq scroll-error-top-bottom t
-      scroll-conservatively 101
-      scroll-margin 2)
+(setopt scroll-error-top-bottom t
+        scroll-conservatively 101
+        scroll-margin 2)
 
 (add-hook 'before-save-hook #'delete-trailing-whitespace)
 
@@ -56,15 +56,15 @@ buffers (including emacs-lisp-mode), evals the top-level form."
   (set-mark-command 0))
 
 ;; ── Abbrev + Skeleton (substitui yasnippet) ────────────────────────
-(setq abbrev-file-name (expand-file-name "abbrev_defs" user-emacs-directory))
-(setq save-abbrevs 'silently)
+(setopt abbrev-file-name (expand-file-name "abbrev_defs" user-emacs-directory))
+(setopt save-abbrevs 'silently)
 
 (dolist (hook '(prog-mode-hook text-mode-hook org-mode-hook))
   (add-hook hook (lambda () (setq local-abbrev-table (make-abbrev-table)))))
 
 ;; ── Enhance completion-at-point ─────────────────────────────────────
-(setq tab-always-indent 'complete
-      completion-cycle-threshold 3)
+(setopt tab-always-indent 'complete
+        completion-cycle-threshold 3)
 
 (provide 'editor)
 ;;; editor.el ends here

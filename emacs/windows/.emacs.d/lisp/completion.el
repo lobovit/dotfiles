@@ -3,39 +3,39 @@
 ;; -- Vertico (GNU ELPA, minibuffer vertical completion) -------------
 ;; Replaces icomplete-vertical.  consult uses vertico's UI for preview.
 (vertico-mode 1)
-(setq vertico-resize nil
-      vertico-cycle t)
+(setopt vertico-resize nil
+        vertico-cycle t)
 
 ;; -- Orderless (GNU ELPA, flexible matching) -------------------------
 ;; Replaces (flex basic).  Space = and, multiple words match in any order.
-(setq completion-styles '(orderless basic)
-      completion-category-defaults nil
-      completion-category-overrides '((file (styles partial-completion))))
+(setq completion-category-defaults nil)
+(setopt completion-styles '(orderless basic)
+        completion-category-overrides '((file (styles partial-completion))))
 
 ;; -- Consult (GNU ELPA) -- settings applied in init.el ---------------
 
 ;; -- Company mode (autocomplete popup, vendored) ---------------------
 (add-to-list 'load-path my/lisp-dir)
 (load (expand-file-name "company" my/lisp-dir) nil 'nomessage)
-(setq company-idle-delay nil
-      company-minimum-prefix-length 2
-      company-show-quick-access t
-      company-tooltip-align-annotations t
-      company-require-match nil
-      company-dabbrev-ignore-case 'keep-prefix
-      company-dabbrev-downcase nil
-      company-backends '((company-capf :separate)
-                         company-dabbrev-code))
+(setopt company-idle-delay nil
+        company-minimum-prefix-length 2
+        company-show-quick-access t
+        company-tooltip-align-annotations t
+        company-require-match nil
+        company-dabbrev-ignore-case 'keep-prefix
+        company-dabbrev-downcase nil
+        company-backends '((company-capf :separate)
+                           company-dabbrev-code))
 (global-company-mode 1)
 (global-set-key (kbd "M-/") #'company-complete)
 
 ;; -- Which-key (built-in on Emacs 30+) -------------------------------
 (when (fboundp 'which-key-mode)
   (which-key-mode 1)
-  (setq which-key-idle-delay 0.8))
+  (setopt which-key-idle-delay 0.8))
 
 ;; -- Project.el (built-in) -------------------------------------------
-(setq project-vc-extra-root-markers '("go.mod" ".project"))
+(setopt project-vc-extra-root-markers '("go.mod" ".project"))
 
 ;; -- Ripgrep wrapper -------------------------------------------------
 (defun my/ripgrep (regexp)

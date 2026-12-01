@@ -1,7 +1,7 @@
 ;;; git.el --- Version control com o built-in vc (substitui magit) -*- lexical-binding: t; -*-
 
-(setq vc-follow-symlinks t
-      vc-allow-asm-in-diff-mode t)
+(setopt vc-follow-symlinks t)
+(setq vc-allow-asm-in-diff-mode t)
 
 ;; ── VC log toggle ───────────────────────────────────────────────────
 (defun my/vc-log-toggle ()

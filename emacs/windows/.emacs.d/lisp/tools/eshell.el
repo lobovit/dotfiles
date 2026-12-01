@@ -24,7 +24,7 @@
               (setq-local buffer-face-mode-face
                           (list :family "Consolas" :height 140))
               (buffer-face-mode 1)))
-  (setq eshell-prompt-function
+  (setopt eshell-prompt-function
         (lambda ()
           (concat (propertize
                    (concat (user-real-login-name) "@"

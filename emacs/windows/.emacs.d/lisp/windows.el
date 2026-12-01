@@ -12,10 +12,10 @@
   (eshell))
 
 ;; ── Tab bar (built-in) ─────────────────────────────────────────────
-(setq tab-bar-show 1
-      tab-bar-close-button-show nil
-      tab-bar-new-button-show nil
-      tab-bar-tab-hints t)
+(setopt tab-bar-show 1
+        tab-bar-close-button-show nil
+        tab-bar-new-button-show nil
+        tab-bar-tab-hints t)
 (tab-bar-mode 1)
 (tab-bar-history-mode 1)
 
