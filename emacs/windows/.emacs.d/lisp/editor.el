@@ -15,7 +15,7 @@
       create-lockfiles nil)
 
 (global-auto-revert-mode 1)
-(setq auto-revert-use-notify nil
+(setq auto-revert-use-notify t
       auto-revert-interval 1
       auto-revert-verbose nil)
 
