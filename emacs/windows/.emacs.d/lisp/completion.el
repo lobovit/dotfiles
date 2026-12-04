@@ -41,8 +41,9 @@
 (defun my/ripgrep (regexp)
   "Search current project using ripgrep."
   (interactive (list (read-regexp "Ripgrep: ")))
-  (let ((default-directory (or (cdr-safe (project-current))
-                               default-directory)))
+  (let* ((proj (project-current))
+         (default-directory (or (and proj (project-root proj))
+                                default-directory)))
     (grep (format "rg -nH --no-heading --color=never --smart-case %s ."
                   (shell-quote-argument regexp)))))
 

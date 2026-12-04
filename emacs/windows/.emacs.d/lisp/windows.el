@@ -60,10 +60,11 @@
   (let ((win (get-buffer-window my/dired-sidebar-buffer-name)))
     (if win
         (delete-window win)
-      (let ((buf (or (get-buffer my/dired-sidebar-buffer-name)
-                     (let ((dir (or (cdr-safe (project-current))
-                                    default-directory)))
-                       (dired dir)))))
+        (let ((buf (or (get-buffer my/dired-sidebar-buffer-name)
+                       (let* ((proj (project-current))
+                              (dir (if proj (project-root proj)
+                                     default-directory)))
+                         (dired dir)))))
         (with-current-buffer buf
           (rename-buffer my/dired-sidebar-buffer-name))
         (display-buffer-in-side-window buf '((side . left) (window-width . 30)))))))
