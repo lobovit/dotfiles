@@ -54,7 +54,6 @@
 (define-key my/leader-map (kbd "T")     #'ghostel)
 
 ;; ── Toggles ────────────────────────────────────────────────────────
-(define-key my/leader-map (kbd "t d")   #'my/dired-sidebar-toggle)
 (define-key my/leader-map (kbd "t t")   #'treemacs)
 (define-key my/leader-map (kbd "t l")   #'display-line-numbers-mode)
 (define-key my/leader-map (kbd "t n")   #'display-line-numbers-mode)

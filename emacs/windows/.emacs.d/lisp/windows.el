@@ -45,35 +45,13 @@
                (display-buffer-reuse-window display-buffer-in-side-window)
                (side . bottom)
                (window-height . 0.3)))
-(add-to-list 'display-buffer-alist
-             '("\\` \\*dired-sidebar\\*\\'"
-               (display-buffer-reuse-window display-buffer-in-side-window)
-               (side . left)
-               (window-width . 30)))
-
-;; ── Dired sidebar toggle ──────────────────────────────────────────
-(defvar my/dired-sidebar-buffer-name " *dired-sidebar*")
-
-(defun my/dired-sidebar-toggle ()
-  "Toggle a Dired sidebar on the left side of the frame."
-  (interactive)
-  (let ((win (get-buffer-window my/dired-sidebar-buffer-name)))
-    (if win
-        (delete-window win)
-        (let ((buf (or (get-buffer my/dired-sidebar-buffer-name)
-                       (let* ((proj (project-current))
-                              (dir (if proj (project-root proj)
-                                     default-directory)))
-                         (dired dir)))))
-        (with-current-buffer buf
-          (rename-buffer my/dired-sidebar-buffer-name))
-        (display-buffer-in-side-window buf '((side . left) (window-width . 30)))))))
 
 ;; ── Treemacs (MELPA) — árvore de arquivos do projeto ────────────────
 (require 'treemacs)
 (setopt treemacs-width 32)
 (treemacs-follow-mode 1)     ; sincroniza a árvore com o buffer visitado
 (treemacs-filewatch-mode 1)  ; atualiza a árvore ao mudar arquivos no disco
+(define-key global-map (kbd "<f6>") #'treemacs)
 
 ;; ── Buffer move (substitui buffer-move) ────────────────────────────
 (defun my/buf-move (dir)
