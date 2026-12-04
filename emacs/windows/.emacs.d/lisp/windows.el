@@ -69,6 +69,12 @@
           (rename-buffer my/dired-sidebar-buffer-name))
         (display-buffer-in-side-window buf '((side . left) (window-width . 30)))))))
 
+;; ── Treemacs (MELPA) — árvore de arquivos do projeto ────────────────
+(require 'treemacs)
+(setopt treemacs-width 32)
+(treemacs-follow-mode 1)     ; sincroniza a árvore com o buffer visitado
+(treemacs-filewatch-mode 1)  ; atualiza a árvore ao mudar arquivos no disco
+
 ;; ── Buffer move (substitui buffer-move) ────────────────────────────
 (defun my/buf-move (dir)
   "Swap current buffer with the buffer in DIR window."
