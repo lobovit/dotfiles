@@ -48,6 +48,7 @@
 
 ;; ── Treemacs (MELPA) — árvore de arquivos do projeto ────────────────
 (require 'treemacs)
+(require 'doom-themes-ext-treemacs)  ; ícones/faces do treemacs no tema doom
 (setopt treemacs-width 32)
 (treemacs-follow-mode 1)          ; sincroniza a árvore com o buffer visitado
 (treemacs-filewatch-mode 1)       ; atualiza a árvore ao mudar arquivos no disco

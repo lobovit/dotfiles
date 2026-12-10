@@ -45,7 +45,8 @@
 (unless package-archive-contents
   (package-refresh-contents))
 (dolist (p '(consult vertico orderless org-modern ghostel markdown-mode
-               kotlin-ts-mode flycheck doom-themes powershell treemacs))
+               kotlin-ts-mode flycheck doom-themes powershell treemacs
+               nerd-icons))
   (unless (package-installed-p p)
     (package-install p)))
 
