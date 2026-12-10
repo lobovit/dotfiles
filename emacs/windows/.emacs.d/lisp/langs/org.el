@@ -58,7 +58,8 @@
 (add-hook 'org-agenda-finalize-hook #'org-modern-agenda)
 
 (with-eval-after-load 'org-modern
-  (setopt org-modern-star '("◉" "○" "✸" "✳" "◈" "◇" "◆" "▶" "▷" "▸"))
+  (setopt org-modern-star 'replace
+          org-modern-replace-stars '("◉" "○" "✸" "✳" "◈" "◇" "◆" "▶" "▷" "▸"))
   (setf (alist-get ?X org-modern-checkbox)
         #("☑" 0 1 (composition ((1))))))
 
