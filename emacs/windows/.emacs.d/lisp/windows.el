@@ -49,8 +49,9 @@
 ;; ── Treemacs (MELPA) — árvore de arquivos do projeto ────────────────
 (require 'treemacs)
 (setopt treemacs-width 32)
-(treemacs-follow-mode 1)     ; sincroniza a árvore com o buffer visitado
-(treemacs-filewatch-mode 1)  ; atualiza a árvore ao mudar arquivos no disco
+(treemacs-follow-mode 1)          ; sincroniza a árvore com o buffer visitado
+(treemacs-filewatch-mode 1)       ; atualiza a árvore ao mudar arquivos no disco
+(treemacs-project-follow-mode 1)  ; ao abrir, mostra o projeto do buffer atual
 (define-key global-map (kbd "<f6>") #'treemacs)
 
 ;; ── Buffer move (substitui buffer-move) ────────────────────────────
