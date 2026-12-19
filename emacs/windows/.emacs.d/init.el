@@ -22,7 +22,8 @@
                "D:/softwares/Ninja"
                "D:/softwares/WinLibs/mingw64/bin"
                "D:/softwares/make"
-               "D:/softwares/msys64/mingw64/bin"))
+               "D:/softwares/msys64/mingw64/bin"
+               "D:/softwares/ripgrep"))
   (when (file-directory-p dir)
     (add-to-list 'exec-path dir)
     (unless (string-match-p (regexp-quote dir) (or (getenv "PATH") ""))

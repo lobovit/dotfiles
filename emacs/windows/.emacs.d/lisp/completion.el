@@ -41,9 +41,12 @@
 (defun my/ripgrep (regexp)
   "Search current project using ripgrep."
   (interactive (list (read-regexp "Ripgrep: ")))
+  (require 'grep)
   (let* ((proj (project-current))
          (default-directory (or (and proj (project-root proj))
-                                default-directory)))
+                                default-directory))
+         ;; grep.el anexaria o null-device (NUL) no fim — rg rejeita.
+         (grep-use-null-device nil))
     (grep (format "rg -nH --no-heading --color=never --smart-case %s ."
                   (shell-quote-argument regexp)))))
 
