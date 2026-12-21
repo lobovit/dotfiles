@@ -47,7 +47,7 @@
   (package-refresh-contents))
 (dolist (p '(consult vertico orderless org-modern ghostel markdown-mode
                kotlin-ts-mode flycheck doom-themes powershell treemacs
-               nerd-icons))
+               nerd-icons emmet-mode))
   (unless (package-installed-p p)
     (package-install p)))
 
@@ -84,6 +84,7 @@
 (my/load "treesitter")
 (my/load "langs/go")
 (my/load "langs/c")
+(my/load "langs/html")
 (my/load "langs/ts")
 (my/load "langs/json")
 (my/load "langs/yaml")
