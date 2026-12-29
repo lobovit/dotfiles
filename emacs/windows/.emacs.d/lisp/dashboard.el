@@ -11,6 +11,44 @@
 (defvar my/dashboard-buffer "*dashboard*"
   "Buffer name for the custom dashboard.")
 
+(defconst my/dashboard--cmdline-options-with-arg
+  '("-e" "-eval" "--eval" "-execute" "--execute"
+    "-f" "-funcall" "--funcall"
+    "-l" "-load" "--load"
+    "-i" "-insert" "--insert"
+    "-L" "-directory" "--directory"
+    "-d" "-display" "--display"
+    "-u" "-user" "--user"
+    "--init-directory"
+    "-scriptload" "-scripteval" "--script"
+    "-file" "--file" "-visit" "--visit"
+    "-find-file" "--find-file")
+  "Command-line options that consume the following argument.")
+
+(defun my/dashboard--cmdline-file-p ()
+  "Return non-nil if a file argument was given on the command line.
+Scans `command-line-args', which is still unprocessed while the init
+file is being loaded.  Used to skip the dashboard when Emacs is
+started with files, e.g. `runemacs arquivo.org'."
+  (let ((args (cdr command-line-args))
+        found)
+    (while (and args (not found))
+      (let ((arg (pop args)))
+        (cond
+         ;; Everything after `--' is a file name.
+         ((equal arg "--")
+          (setq found (and args t)))
+         ;; Options that take a value: skip the value too.
+         ((member arg my/dashboard--cmdline-options-with-arg)
+          (pop args))
+         ;; Plain options such as `-Q' or `--no-splash'.
+         ((string-prefix-p "-" arg))
+         ;; Line/column specs such as `+12' or `+12:5'.
+         ((string-match-p "\\`\\+[0-9]+\\(?::[0-9]+\\)?\\'" arg))
+         ;; Anything else is a file name.
+         (t (setq found t)))))
+    found))
+
 (defun my/dashboard--text-width ()
   "Return usable text columns, falling back to 80."
   (or (ignore-errors (window-text-width)) (frame-text-width) 80))

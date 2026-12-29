@@ -77,7 +77,10 @@
 (my/load "hl-todo")
 (my/load "ui")
 (my/load "dashboard")
-(setq initial-buffer-choice #'my/dashboard-refresh)
+;; Only show the dashboard when Emacs starts without file arguments,
+;; so `runemacs arquivo.org' opens just the file.
+(setq initial-buffer-choice
+      (unless (my/dashboard--cmdline-file-p) #'my/dashboard-refresh))
 (my/load "completion")
 (my/load "lint")
 (my/load "windows")
